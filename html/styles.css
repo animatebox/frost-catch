@@ -1,0 +1,78 @@
+/**
+ * AnimateBox.dev — Frost Catch
+ * https://animatebox.dev
+ */
+
+.ab-frost-catch {
+  --ab-fc-color: #f3f1ec;
+  --ab-fc-font: "DM Sans", "Avenir Next", "Segoe UI", sans-serif;
+  --ab-fc-size: clamp(1.15rem, 2.4vw, 1.55rem);
+  --ab-fc-leading: 1.55;
+  --ab-fc-weight: 500;
+  --ab-fc-tracking: 0.01em;
+
+  position: relative;
+  margin: 0;
+  color: var(--ab-fc-color);
+  font-family: var(--ab-fc-font);
+  font-size: var(--ab-fc-size);
+  font-weight: var(--ab-fc-weight);
+  letter-spacing: var(--ab-fc-tracking);
+  line-height: var(--ab-fc-leading);
+  cursor: pointer;
+}
+
+.ab-frost-catch--lg {
+  --ab-fc-size: clamp(2.4rem, 6vw, 4.2rem);
+  --ab-fc-weight: 600;
+  --ab-fc-leading: 1.12;
+  --ab-fc-tracking: -0.02em;
+}
+
+.ab-frost-catch [data-line] {
+  position: relative;
+  display: block;
+  margin: 0;
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+}
+
+.ab-frost-catch [data-line] + [data-line] {
+  margin-top: 0.12em;
+}
+
+/* While WebGL paints, DOM glyphs keep layout but stay invisible */
+.ab-frost-catch.is-masked [data-line] {
+  color: transparent;
+}
+
+.ab-frost-catch__word {
+  display: inline-block;
+}
+
+.ab-frost-catch__char {
+  display: inline-block;
+}
+
+.ab-frost-catch__canvas {
+  position: absolute;
+  pointer-events: none;
+  display: none;
+}
+
+.ab-frost-catch__canvas.is-visible {
+  display: block;
+}
+
+.ab-frost-catch__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
